@@ -1,10 +1,7 @@
 import { useAuthStore } from "../../../store/useAuthStore";
 
 export default function ProfileIndex() {
-    // Mengambil data user dari Zustand Store
     const user = useAuthStore((state) => state.user);
-
-    // Ambil nilai string username-nya saja (antisipasi jika berbentuk objek atau string langsung)
     const usernameText = typeof user === "object" ? user?.username : user;
 
     return (
@@ -25,7 +22,6 @@ export default function ProfileIndex() {
 
                 {/* Detail Data */}
                 <div className="flex-1 w-full space-y-4">
-                    {/* NAMA LENGKAP DUMMY */}
                     <div>
                         <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider">
                             Nama Lengkap

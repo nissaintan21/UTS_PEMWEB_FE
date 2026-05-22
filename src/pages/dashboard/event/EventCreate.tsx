@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 import Input from "../../../components/Input";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://uts-pemweb-be-final.vercel.app";
 
 type Category = {
   id: number;

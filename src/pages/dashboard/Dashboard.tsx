@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useAuthStore } from "../../store/useAuthStore";
 import { Link } from "react-router-dom"; 
 
+const API_URL = "https://uts-pemweb-be-final.vercel.app";
+
 export default function Dashboard() {
     const user = useAuthStore((state) => state.user);
 
@@ -16,12 +18,12 @@ export default function Dashboard() {
     });
 
     useEffect(() => {
-        fetch("http://localhost:3000/dashboard")
+        fetch(`${API_URL}/dashboard`)
             .then((res) => res.json())
             .then((data) => {
                 setStats(data);
             })
-            .catch((err) => console.log(err));
+            .catch((err) => console.log("Gagal mengambil data dashboard:", err));
     }, []);
 
     return (
@@ -41,7 +43,6 @@ export default function Dashboard() {
                     className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 transition p-2 rounded-full shadow-sm cursor-pointer group"
                     title="Ke Profil Saya"
                 >
-        
                     <div className="w-10 h-10 bg-blue-600 group-hover:bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-sm">
                         {usernameText?.charAt(0).toUpperCase() || "U"}
                     </div>
@@ -56,7 +57,7 @@ export default function Dashboard() {
                         Pembicara
                     </h2>
                     <p className="text-3xl mt-2">
-                        {stats.pembicara || stats.pembicara || 0}
+                        {stats.pembicara || 0}
                     </p>
                 </div>
 
@@ -66,7 +67,7 @@ export default function Dashboard() {
                         Event
                     </h2>
                     <p className="text-3xl mt-2">
-                        {stats.events}
+                        {stats.events || 0}
                     </p>
                 </div>
 
@@ -76,7 +77,7 @@ export default function Dashboard() {
                         Kategori
                     </h2>
                     <p className="text-3xl mt-2">
-                        {stats.categories}
+                        {stats.categories || 0}
                     </p>
                 </div>
 

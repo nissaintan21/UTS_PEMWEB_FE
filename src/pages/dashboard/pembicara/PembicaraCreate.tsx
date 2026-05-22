@@ -4,7 +4,7 @@ import Input from "../../../components/Input";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://uts-pemweb-be-final.vercel.app";
 
 type FormData = {
   name: string;
